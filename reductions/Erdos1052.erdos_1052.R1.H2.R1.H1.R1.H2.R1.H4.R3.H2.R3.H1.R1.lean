@@ -253,7 +253,9 @@ private theorem child_cases_z {z N c : ℕ} (hN0 : N ≠ 0) (hN : 2 ∣ N) (hc :
         _ ≤ c * (2 * (k / 2 ^ k.factorization 2)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hco)
         _ ≤ c * k := Nat.mul_le_mul_left _ h2o
 
+set_option maxHeartbeats 800000 in
 
+set_option maxHeartbeats 800000 in
 private theorem R61_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 61 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 61 ≤ c') :
     487 ≤ p := by
@@ -290,6 +292,7 @@ private theorem R61_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 61 ∣ p 
     have h2cz : 2 * 61 * 29 ≤ 2 * 61 * z := Nat.mul_le_mul_left (2 * 61) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R127_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 127 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 127 ≤ c') :
     7365 ≤ p := by
@@ -329,6 +332,7 @@ private theorem R127_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 127 ∣ 
     have h2cz : 2 * 127 * 29 ≤ 2 * 127 * z := Nat.mul_le_mul_left (2 * 127) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R103_no823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 103 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 103 ≤ c') (hne0 : p ≠ 823) :
     5973 ≤ p := by
@@ -368,6 +372,7 @@ private theorem R103_no823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 10
     have h2cz : 2 * 103 * 29 ≤ 2 * 103 * z := Nat.mul_le_mul_left (2 * 103) hz
     clear h hz h2 hp2 hne0; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 823 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 823 ≤ c') :
     47733 ≤ p := by
@@ -407,6 +412,7 @@ private theorem R823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 823 ∣ 
     have h2cz : 2 * 823 * 29 ≤ 2 * 823 * z := Nat.mul_le_mul_left (2 * 823) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R8191_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 8191 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 8191 ≤ c') :
     16381 ≤ p := by
@@ -436,6 +442,7 @@ private theorem R8191_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 8191 �
     have h2cz : 2 * 8191 * 29 ≤ 2 * 8191 * z := Nat.mul_le_mul_left (2 * 8191) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R397_z {z p : ℕ} (hz : 199 ≤ z) (hp : p.Prime) (hd : 397 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 397 ≤ c') :
     12703 ≤ p := by
@@ -474,6 +481,7 @@ private theorem R397_z {z p : ℕ} (hz : 199 ≤ z) (hp : p.Prime) (hd : 397 ∣
     have h2cz : 2 * 397 * 199 ≤ 2 * 397 * z := Nat.mul_le_mul_left (2 * 397) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R421_z {z p : ℕ} (hz : 211 ≤ z) (hp : p.Prime) (hd : 421 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 421 ≤ c') :
     53887 ≤ p := by
@@ -514,6 +522,7 @@ private theorem R421_z {z p : ℕ} (hz : 211 ≤ z) (hp : p.Prime) (hd : 421 ∣
     have h2cz : 2 * 421 * 211 ≤ 2 * 421 * z := Nat.mul_le_mul_left (2 * 421) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R541_z {z p : ℕ} (hz : 271 ≤ z) (hp : p.Prime) (hd : 541 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 541 ≤ c') :
     4327 ≤ p := by
@@ -550,6 +559,7 @@ private theorem R541_z {z p : ℕ} (hz : 271 ≤ z) (hp : p.Prime) (hd : 541 ∣
     have h2cz : 2 * 541 * 271 ≤ 2 * 541 * z := Nat.mul_le_mul_left (2 * 541) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R613_z {z p : ℕ} (hz : 307 ≤ z) (hp : p.Prime) (hd : 613 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 613 ≤ c') :
     4903 ≤ p := by
@@ -586,6 +596,7 @@ private theorem R613_z {z p : ℕ} (hz : 307 ≤ z) (hp : p.Prime) (hd : 613 ∣
     have h2cz : 2 * 613 * 307 ≤ 2 * 613 * z := Nat.mul_le_mul_left (2 * 613) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R661_no1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 661 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 661 ≤ c') (hne0 : p ≠ 1321) :
     10575 ≤ p := by
@@ -623,6 +634,7 @@ private theorem R661_no1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 
     have h2cz : 2 * 661 * 331 ≤ 2 * 661 * z := Nat.mul_le_mul_left (2 * 661) hz
     clear h hz h2 hp2 hne0; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 1321 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 1321 ≤ c') :
     10567 ≤ p := by
@@ -659,6 +671,7 @@ private theorem R1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 1321 �
     have h2cz : 2 * 1321 * 331 ≤ 2 * 1321 * z := Nat.mul_le_mul_left (2 * 1321) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R673_z {z p : ℕ} (hz : 337 ≤ z) (hp : p.Prime) (hd : 673 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 673 ≤ c') :
     10767 ≤ p := by
@@ -696,6 +709,7 @@ private theorem R673_z {z p : ℕ} (hz : 337 ≤ z) (hp : p.Prime) (hd : 673 ∣
     have h2cz : 2 * 673 * 337 ≤ 2 * 673 * z := Nat.mul_le_mul_left (2 * 673) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R733_z {z p : ℕ} (hz : 367 ≤ z) (hp : p.Prime) (hd : 733 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 733 ≤ c') :
     46911 ≤ p := by
@@ -735,6 +749,7 @@ private theorem R733_z {z p : ℕ} (hz : 367 ≤ z) (hp : p.Prime) (hd : 733 ∣
     have h2cz : 2 * 733 * 367 ≤ 2 * 733 * z := Nat.mul_le_mul_left (2 * 733) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R757_z {z p : ℕ} (hz : 379 ≤ z) (hp : p.Prime) (hd : 757 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 757 ≤ c') :
     24223 ≤ p := by
@@ -773,6 +788,7 @@ private theorem R757_z {z p : ℕ} (hz : 379 ≤ z) (hp : p.Prime) (hd : 757 ∣
     have h2cz : 2 * 757 * 379 ≤ 2 * 757 * z := Nat.mul_le_mul_left (2 * 757) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R877_z {z p : ℕ} (hz : 439 ≤ z) (hp : p.Prime) (hd : 877 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 877 ≤ c') :
     1753 ≤ p := by
@@ -802,6 +818,7 @@ private theorem R877_z {z p : ℕ} (hz : 439 ≤ z) (hp : p.Prime) (hd : 877 ∣
     have h2cz : 2 * 877 * 439 ≤ 2 * 877 * z := Nat.mul_le_mul_left (2 * 877) hz
     clear h hz h2 hp2; omega
 
+set_option maxHeartbeats 800000 in
 private theorem R997_z {z p : ℕ} (hz : 499 ≤ z) (hp : p.Prime) (hd : 997 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ z → c' ∣ p + 1 → 997 ≤ c') :
     1993 ≤ p := by
@@ -1137,7 +1154,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e823 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           calc (4194305 / 4194304 : ℚ) * (K_ub * (((8 / 5 * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)) * (bq0 * Z_rest)))
               = (4194305 / 4194304 : ℚ) * ((K_ub * Z_rest) * (bq0 * (((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)))) := by ring
@@ -1230,7 +1247,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (104 / 103 * (5974 / 5972)))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
               ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
@@ -1335,7 +1352,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
         by_cases eq1 : c = q1
         · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
         exact absurd (bd c e3 e5 e7 e13 e31 e127 e8191 eq0 eq1) hne
-      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
       · rw [b3, b7, b31, b127, b8191, bq0e]
         have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (1664 / 1662))) * 1 * (128 / 127 * (7366 / 7364)) * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
             ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
