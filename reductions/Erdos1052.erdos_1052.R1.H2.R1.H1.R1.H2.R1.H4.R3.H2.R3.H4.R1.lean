@@ -1676,7 +1676,12 @@ private theorem pair_7_37 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 37 �
   have hj_ub : j < 7 := by omega
   have hp_eq : p = 518 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
 
 private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 1777) : 3583 ≤ p := by
@@ -1700,7 +1705,8 @@ private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127
   have hj_ub : j < 3 := by omega
   have hp_eq : p = 1778 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hne0; norm_num at hne0
+  · rw [hp_eq] at hp; norm_num at hp
 
 private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hsqc : ¬ 7 * 7 ∣ p + 1) (hne0 : p ≠ 1063) : 2127 ≤ p := by
@@ -1724,7 +1730,13 @@ private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 �
   have hj_ub : j < 8 := by omega
   have hp_eq : p = 266 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done) | (exfalso; apply hsqc; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hne0; norm_num at hne0
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact absurd (by rw [hj]; norm_num : 7 * 7 ∣ p + 1) hsqc
 
 private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 433) : 2127 ≤ p := by
@@ -1748,7 +1760,10 @@ private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 �
   have hj_ub : j < 5 := by omega
   have hp_eq : p = 434 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hne0; norm_num at hne0
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hp; norm_num at hp
 
 private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 5775 ≤ p := by
@@ -1772,7 +1787,10 @@ private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx
   have hj_ub : j < 5 := by omega
   have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hp; norm_num at hp
 
 set_option maxHeartbeats 800000 in
 private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
@@ -1797,7 +1815,21 @@ private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (h
   have hj_ub : j < 16 := by omega
   have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done) | (exfalso; apply hno5; rw [hj]; norm_num; done) | (exfalso; apply hno13; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 5 ∣ p + 1) hno5
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact absurd (by rw [hj]; norm_num : 5 ∣ p + 1) hno5
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact absurd (by rw [hj]; norm_num : 13 ∣ p + 1) hno13
+  · rw [hp_eq] at hp; norm_num at hp
+  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
 
 private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 223 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 18125 ≤ p := by
@@ -1821,7 +1853,8 @@ private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (
   have hj_ub : j < 3 := by omega
   have hp_eq : p = 8474 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
+  · rw [hp_eq] at hp; norm_num at hp
+  · rw [hp_eq] at hp; norm_num at hp
 
 set_option maxHeartbeats 800000 in
 private theorem R7_no13 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
@@ -2139,6 +2172,7 @@ private theorem leaf_1b {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_1c {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -2417,6 +2451,7 @@ private theorem leaf_2 {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_3a_i {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -3238,6 +3273,7 @@ private theorem leaf_3a_ii_B5 {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_3b_A {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -4029,6 +4065,7 @@ private theorem leaf_4b_i {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4b_ii {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -4141,6 +4178,7 @@ private theorem leaf_4b_ii {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4b_iii_A {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -4274,6 +4312,7 @@ private theorem leaf_4b_iii_A {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4b_iii_B {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -4620,6 +4659,7 @@ private theorem leaf_4c_i_A2 {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127], by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4c_i_B {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -4884,6 +4924,7 @@ private theorem leaf_4c_i_C {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127], by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4c_ii_A {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -5237,6 +5278,7 @@ private theorem leaf_4c_ii_C {m e : ℕ} {P : Finset ℕ}
   · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127], by rw [b8191]; norm_num, by rw [b4111]; norm_num, by rw [b16447]; norm_num⟩
   · rw [b3, b7, b31, b127, b8191, b4111, b16447]; norm_num
 
+set_option maxHeartbeats 800000 in
 private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p)
@@ -5349,10 +5391,11 @@ private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
-            · omega
+            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h]; norm_num)
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
-          have := Nat.le_of_dvd (Nat.succ_pos q) h13826; omega
+          have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
+          exact le_trans (by norm_num : 3967 ≤ 2 * (31 * 223) - 1) (by simpa only [Nat.add_sub_cancel] using Nat.sub_le_sub_right hle 1)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne31 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5508,10 +5551,11 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
-            · omega
+            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h]; norm_num)
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
-          have := Nat.le_of_dvd (Nat.succ_pos q) h13826; omega
+          have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
+          exact le_trans (by norm_num : 3967 ≤ 2 * (31 * 223) - 1) (by simpa only [Nat.add_sub_cancel] using Nat.sub_le_sub_right hle 1)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne31 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5550,7 +5594,7 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
 private theorem prime_dvd_finset_prod {c : ℕ} (hc : c.Prime) (S : Finset ℕ) (f : ℕ → ℕ)
     (hd : c ∣ ∏ p ∈ S, f p) : ∃ p ∈ S, c ∣ f p := by
   induction S using Finset.induction_on with
-  | empty => simp at hd; exact absurd hd hc.not_dvd_one
+  | empty => rw [Finset.prod_empty] at hd; exact absurd hd hc.not_dvd_one
   | @insert a s ha ih =>
     rw [Finset.prod_insert ha] at hd
     rcases hc.dvd_mul.mp hd with h | h
