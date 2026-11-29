@@ -283,8 +283,8 @@ private theorem R61_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 61 ∣ p 
     have hp_eq : p = 61 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 11 ⟨11, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨81, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 61 * 29 ≤ 2 * 61 * z := Nat.mul_le_mul_left (2 * 61) hz
@@ -319,11 +319,11 @@ private theorem R127_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 127 ∣ 
     have hp_eq : p = 127 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 11 ⟨23, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨169, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨203, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨677, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 17 ⟨239, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 127 * 29 ≤ 2 * 127 * z := Nat.mul_le_mul_left (2 * 127) hz
@@ -358,11 +358,11 @@ private theorem R103_no823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 10
     have hp_eq : p = 103 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨41, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨137, by omega⟩ with h | h <;> omega
     · rw [hp_eq] at hne0; norm_num at hne0
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨549, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨659, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2 hne0; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 103 * 29 ≤ 2 * 103 * z := Nat.mul_le_mul_left (2 * 103) hz
@@ -397,11 +397,11 @@ private theorem R823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 823 ∣ 
     have hp_eq : p = 823 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨329, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨1097, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 29 ⟨227, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨4389, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨5267, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 823 * 29 ≤ 2 * 823 * z := Nat.mul_le_mul_left (2 * 823) hz
@@ -465,10 +465,10 @@ private theorem R397_z {z p : ℕ} (hz : 199 ≤ z) (hp : p.Prime) (hd : 397 ∣
     have hp_eq : p = 397 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 13 ⟨61, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨529, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨635, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨2117, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 397 * 199 ≤ 2 * 397 * z := Nat.mul_le_mul_left (2 * 397) hz
@@ -503,12 +503,12 @@ private theorem R421_z {z p : ℕ} (hz : 211 ≤ z) (hp : p.Prime) (hd : 421 ∣
     have hp_eq : p = 421 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 29 ⟨29, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨561, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 7 ⟨481, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨2245, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 19 ⟨709, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨8981, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 421 * 211 ≤ 2 * 421 * z := Nat.mul_le_mul_left (2 * 421) hz
@@ -543,8 +543,8 @@ private theorem R541_z {z p : ℕ} (hz : 271 ≤ z) (hp : p.Prime) (hd : 541 ∣
     have hp_eq : p = 541 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 23 ⟨47, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨721, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 541 * 271 ≤ 2 * 541 * z := Nat.mul_le_mul_left (2 * 541) hz
@@ -579,8 +579,8 @@ private theorem R613_z {z p : ℕ} (hz : 307 ≤ z) (hp : p.Prime) (hd : 613 ∣
     have hp_eq : p = 613 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨245, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨817, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 613 * 307 ≤ 2 * 613 * z := Nat.mul_le_mul_left (2 * 613) hz
@@ -616,8 +616,8 @@ private theorem R661_no1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hne0; norm_num at hne0
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨881, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 17 ⟨311, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2 hne0; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 661 * 331 ≤ 2 * 661 * z := Nat.mul_le_mul_left (2 * 661) hz
@@ -652,8 +652,8 @@ private theorem R1321_z {z p : ℕ} (hz : 331 ≤ z) (hp : p.Prime) (hd : 1321 �
     have hp_eq : p = 1321 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 19 ⟨139, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨1761, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 1321 * 331 ≤ 2 * 1321 * z := Nat.mul_le_mul_left (2 * 1321) hz
@@ -688,9 +688,9 @@ private theorem R673_z {z p : ℕ} (hz : 337 ≤ z) (hp : p.Prime) (hd : 673 ∣
     have hp_eq : p = 673 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨269, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨897, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 7 ⟨769, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 673 * 337 ≤ 2 * 673 * z := Nat.mul_le_mul_left (2 * 673) hz
@@ -725,11 +725,11 @@ private theorem R733_z {z p : ℕ} (hz : 367 ≤ z) (hp : p.Prime) (hd : 733 ∣
     have hp_eq : p = 733 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨293, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨977, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 11 ⟨533, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨3909, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨4691, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 733 * 367 ≤ 2 * 733 * z := Nat.mul_le_mul_left (2 * 733) hz
@@ -764,10 +764,10 @@ private theorem R757_z {z p : ℕ} (hz : 379 ≤ z) (hp : p.Prime) (hd : 757 ∣
     have hp_eq : p = 757 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
-    · rw [hp_eq] at hp; norm_num at hp
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 17 ⟨89, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨1009, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 5 ⟨1211, by omega⟩ with h | h <;> omega
+    · norm_num at hp_eq; rcases hp.eq_one_or_self_of_dvd 3 ⟨4037, by omega⟩ with h | h <;> omega
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 757 * 379 ≤ 2 * 757 * z := Nat.mul_le_mul_left (2 * 757) hz
