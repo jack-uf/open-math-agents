@@ -282,7 +282,7 @@ private theorem R61_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 61 ∣ p 
       have h1 : 2 ^ 3 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 61 * 2 ^ 3 ≤ 61 * 2 ^ i := Nat.mul_le_mul_left 61 h1
       omega
-    have hp_eq : p = 61 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 61 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -318,7 +318,7 @@ private theorem R127_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 127 ∣ 
       have h1 : 2 ^ 6 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 127 * 2 ^ 6 ≤ 127 * 2 ^ i := Nat.mul_le_mul_left 127 h1
       omega
-    have hp_eq : p = 127 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 127 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -357,7 +357,7 @@ private theorem R103_no823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 10
       have h1 : 2 ^ 6 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 103 * 2 ^ 6 ≤ 103 * 2 ^ i := Nat.mul_le_mul_left 103 h1
       omega
-    have hp_eq : p = 103 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 103 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -396,7 +396,7 @@ private theorem R823_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 823 ∣ 
       have h1 : 2 ^ 6 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 823 * 2 ^ 6 ≤ 823 * 2 ^ i := Nat.mul_le_mul_left 823 h1
       omega
-    have hp_eq : p = 823 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 823 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -435,7 +435,7 @@ private theorem R8191_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 8191 �
       have h1 : 2 ^ 1 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 8191 * 2 ^ 1 ≤ 8191 * 2 ^ i := Nat.mul_le_mul_left 8191 h1
       omega
-    have hp_eq : p = 8191 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 8191 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
 
@@ -470,7 +470,7 @@ private theorem R463_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 463 ∣ 
       have h1 : 2 ^ 6 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 463 * 2 ^ 6 ≤ 463 * 2 ^ i := Nat.mul_le_mul_left 463 h1
       omega
-    have hp_eq : p = 463 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 463 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -509,7 +509,7 @@ private theorem R751_z {z p : ℕ} (hz : 47 ≤ z) (hp : p.Prime) (hd : 751 ∣ 
       have h1 : 2 ^ 3 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 751 * 2 ^ 3 ≤ 751 * 2 ^ i := Nat.mul_le_mul_left 751 h1
       omega
-    have hp_eq : p = 751 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 751 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -545,7 +545,7 @@ private theorem R283_z {z p : ℕ} (hz : 71 ≤ z) (hp : p.Prime) (hd : 283 ∣ 
       have h1 : 2 ^ 8 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 283 * 2 ^ 8 ≤ 283 * 2 ^ i := Nat.mul_le_mul_left 283 h1
       omega
-    have hp_eq : p = 283 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 283 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -586,7 +586,7 @@ private theorem R523_z {z p : ℕ} (hz : 131 ≤ z) (hp : p.Prime) (hd : 523 ∣
       have h1 : 2 ^ 7 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 523 * 2 ^ 7 ≤ 523 * 2 ^ i := Nat.mul_le_mul_left 523 h1
       omega
-    have hp_eq : p = 523 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 523 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -626,7 +626,7 @@ private theorem R547_z {z p : ℕ} (hz : 137 ≤ z) (hp : p.Prime) (hd : 547 ∣
       have h1 : 2 ^ 1 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 547 * 2 ^ 1 ≤ 547 * 2 ^ i := Nat.mul_le_mul_left 547 h1
       omega
-    have hp_eq : p = 547 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 547 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
 
@@ -661,7 +661,7 @@ private theorem R691_no1381_z {z p : ℕ} (hz : 173 ≤ z) (hp : p.Prime) (hd : 
       have h1 : 2 ^ 3 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 691 * 2 ^ 3 ≤ 691 * 2 ^ i := Nat.mul_le_mul_left 691 h1
       omega
-    have hp_eq : p = 691 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 691 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hne0; norm_num at hne0
@@ -697,7 +697,7 @@ private theorem R1381_z {z p : ℕ} (hz : 173 ≤ z) (hp : p.Prime) (hd : 1381 �
       have h1 : 2 ^ 3 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 1381 * 2 ^ 3 ≤ 1381 * 2 ^ i := Nat.mul_le_mul_left 1381 h1
       omega
-    have hp_eq : p = 1381 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 1381 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -733,7 +733,7 @@ private theorem R787_z {z p : ℕ} (hz : 197 ≤ z) (hp : p.Prime) (hd : 787 ∣
       have h1 : 2 ^ 5 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 787 * 2 ^ 5 ≤ 787 * 2 ^ i := Nat.mul_le_mul_left 787 h1
       omega
-    have hp_eq : p = 787 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 787 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -771,7 +771,7 @@ private theorem R907_z {z p : ℕ} (hz : 227 ≤ z) (hp : p.Prime) (hd : 907 ∣
       have h1 : 2 ^ 5 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
       have h2' : 907 * 2 ^ 5 ≤ 907 * 2 ^ i := Nat.mul_le_mul_left 907 h1
       omega
-    have hp_eq : p = 907 * 2 ^ i - 1 := by rw [← hi, Nat.add_sub_cancel]
+    have hp_eq : p = 907 * 2 ^ i - 1 := by omega
     clear hz hlt hi h2 hp2
     interval_cases i
     · rw [hp_eq] at hp; norm_num at hp
@@ -963,7 +963,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
   obtain ⟨F1, -, F3, -, -, F6, -, -⟩ := facts hP hK E
   have hZ0 : (0 : ℚ) ≤ Z_rest := by
     have h0 := hZrest ∅ (Finset.empty_subset P) (by simp)
-    simpa using h0
+    simp at h0; linarith
   have hK0 : (0 : ℚ) ≤ K_ub := le_trans (by positivity) hKub
   have hR0 : (0 : ℚ) ≤ R := by rw [hR]; exact mul_nonneg hK0 hZ0
   have hbq0_0 : (0 : ℚ) ≤ bq0 := by linarith
@@ -1088,7 +1088,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e823 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           calc (4194305 / 4194304 : ℚ) * (K_ub * (((8 / 5 * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)) * (bq0 * Z_rest)))
               = (4194305 / 4194304 : ℚ) * ((K_ub * Z_rest) * (bq0 * (((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)))) := by ring
@@ -1181,7 +1181,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (104 / 103 * (5974 / 5972)))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
               ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
@@ -1286,7 +1286,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
         by_cases eq1 : c = q1
         · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
         exact absurd (bd c e3 e5 e7 e13 e31 e127 e8191 eq0 eq1) hne
-      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
       · rw [b3, b7, b31, b127, b8191, bq0e]
         have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (1664 / 1662))) * 1 * (128 / 127 * (7366 / 7364)) * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
             ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
@@ -1477,10 +1477,10 @@ private theorem zleaf_29 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
         have hkk : 3 ≤ k := by
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
-          have hxeq : x = 2 ^ k * 29 ^ 2 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 29 ^ 2 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -1499,17 +1499,17 @@ private theorem zleaf_29 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 29 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 29 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 9, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -1623,13 +1623,13 @@ private theorem zleaf_47 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 47 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 47 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 5, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -1744,12 +1744,12 @@ private theorem zleaf_59 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 59 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 59 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 4, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -1860,16 +1860,16 @@ private theorem zleaf_71 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 71 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 71 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 8, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -1983,11 +1983,11 @@ private theorem zleaf_89 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠ 
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 89 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 89 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2098,11 +2098,11 @@ private theorem zleaf_101 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 101 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 101 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2213,11 +2213,11 @@ private theorem zleaf_107 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 107 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 107 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2329,11 +2329,11 @@ private theorem zleaf_113 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 113 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 113 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2445,11 +2445,11 @@ private theorem zleaf_131 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 131 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 131 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2563,13 +2563,13 @@ private theorem zleaf_137 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 137 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 137 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 5, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2684,10 +2684,10 @@ private theorem zleaf_149 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 149 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 149 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2798,10 +2798,10 @@ private theorem zleaf_167 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 167 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 167 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -2913,11 +2913,11 @@ private theorem zleaf_173 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 173 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 173 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 3, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3037,10 +3037,10 @@ private theorem zleaf_179 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 179 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 179 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3151,10 +3151,10 @@ private theorem zleaf_191 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 191 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 191 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3265,10 +3265,10 @@ private theorem zleaf_197 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 197 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 197 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3383,10 +3383,10 @@ private theorem zleaf_227 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 227 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 227 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hneq0; norm_num at hneq0
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hneq0; norm_num at hneq0
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3501,10 +3501,10 @@ private theorem zleaf_233 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 233 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 233 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 2, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3616,9 +3616,9 @@ private theorem zleaf_239 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 239 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 239 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 1, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3729,9 +3729,9 @@ private theorem zleaf_251 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 251 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 251 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 1, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
@@ -3842,9 +3842,9 @@ private theorem zleaf_257 {L : Finset ℕ} (hLp : ∀ x ∈ L, x.Prime ∧ x ≠
           by_contra hklt
           have hxp := (hLp x (hmem x hxS).1).1
           have hneq0 := (hmem x hxS).2.2
-          have hxeq : x = 2 ^ k * 257 - 1 := by rw [← hkj, Nat.add_sub_cancel]
+          have hxeq : x = 2 ^ k * 257 - 1 := by omega
           interval_cases k
-        · rw [hxeq] at hxp; norm_num at hxp
+          · rw [hxeq] at hxp; norm_num at hxp
         refine ⟨k - 1, by omega, ?_⟩
         rw [hkj, ← mul_assoc, ← pow_add]; congr 2; omega)
     norm_num at h ⊢; exact h
