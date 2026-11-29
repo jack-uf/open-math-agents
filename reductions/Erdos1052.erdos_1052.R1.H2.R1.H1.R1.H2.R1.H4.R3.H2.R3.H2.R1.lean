@@ -1088,7 +1088,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e823 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           calc (4194305 / 4194304 : ℚ) * (K_ub * (((8 / 5 * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)) * (bq0 * Z_rest)))
               = (4194305 / 4194304 : ℚ) * ((K_ub * Z_rest) * (bq0 * (((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767)))) := by ring
@@ -1181,7 +1181,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
           by_cases eq1 : c = q1
           · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
           exact absurd (bd c e3 e5 e7 e13 e103 e31 e127 e8191 eq0 eq1) hne
-        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+        · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
         · rw [b3, b7, b31, b127, b8191, bq0e]
           have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (104 / 103 * (5974 / 5972)))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
               ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
@@ -1286,7 +1286,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
         by_cases eq1 : c = q1
         · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
         exact absurd (bd c e3 e5 e7 e13 e31 e127 e8191 eq0 eq1) hne
-      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
       · rw [b3, b7, b31, b127, b8191, bq0e]
         have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (1664 / 1662))) * 1 * (128 / 127 * (7366 / 7364)) * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
             ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
