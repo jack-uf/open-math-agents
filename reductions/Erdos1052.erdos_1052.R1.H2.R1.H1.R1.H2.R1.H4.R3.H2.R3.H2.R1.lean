@@ -109,7 +109,7 @@ private theorem four_dvd_of_even_not_five {z e : ℕ} (hz5 : z % 5 = 2 ∨ z % 5
     rw [pow_two, Nat.mul_mod]
     rcases hz5 with h | h <;> rw [h]
   have hz4 : z ^ 4 % 5 = 1 := by
-    rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Nat.pow_mod, hz2]; norm_num
+    rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Nat.pow_mod, hz2]
   have hmod : (1 + z ^ (4 * j + 2)) % 5 = 0 := by
     rw [pow_add, pow_mul, Nat.add_mod, Nat.mul_mod, Nat.pow_mod (a := z ^ 4), hz4, hz2]
     norm_num
@@ -430,15 +430,12 @@ private theorem R8191_z {z p : ℕ} (hz : 29 ≤ z) (hp : p.Prime) (hd : 8191 �
       have hi_zero : i = 0 := by omega
       rw [hi_zero, pow_zero, mul_one] at hi
       omega
-    have hi_ub : i < 1 := by
-      by_contra hcon
-      have h1 : 2 ^ 1 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
-      have h2' : 8191 * 2 ^ 1 ≤ 8191 * 2 ^ i := Nat.mul_le_mul_left 8191 h1
-      omega
-    have hp_eq : p = 8191 * 2 ^ i - 1 := by omega
-    clear hz hlt hi h2 hp2
-    interval_cases i
-
+    have hpow : 2 ≤ 2 ^ i := by
+      simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hi0
+    have hle : 8191 * 2 ≤ p + 1 := calc
+      8191 * 2 ≤ 8191 * 2 ^ i := Nat.mul_le_mul_left 8191 hpow
+      _ = p + 1 := hi.symm
+    exact hlt (Nat.le_of_succ_le_succ hle)
   · clear hz h2 hp2; omega
   · have hle := Nat.le_of_dvd (Nat.succ_pos p) h
     have h2cz : 2 * 8191 * 29 ≤ 2 * 8191 * z := Nat.mul_le_mul_left (2 * 8191) hz
@@ -1286,7 +1283,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
         by_cases eq1 : c = q1
         · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
         exact absurd (bd c e3 e5 e7 e13 e31 e127 e8191 eq0 eq1) hne
-      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+      · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
       · rw [b3, b7, b31, b127, b8191, bq0e]
         have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (14 / 13 * (1664 / 1662))) * 1 * (128 / 127 * (7366 / 7364)) * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
             ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
@@ -1399,7 +1396,7 @@ private theorem eliminate_m2_q01 {m e z q0 q1 : ℕ} {P : Finset ℕ} {bq0 bq1 R
       by_cases eq1 : c = q1
       · subst eq1; rw [bq1e hc]; exact hstep_q1 q hq hc (β q) hd hmin (fun h => by rw [h]; exact bq0e) (hB q hq).2
       exact absurd (bd c e3 e5 e7 e31 e61 e127 e8191 eq0 eq1) hne
-    · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31], by rw [b127], by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
+    · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num, by rw [b127]; norm_num, by rw [b8191]; norm_num, by rw [bq0e]; exact hbq0_1⟩
     · rw [b3, b7, b31, b127, b8191, bq0e]
       have hcmp : ((8 / 5 : ℚ) * (8 / 7 * (224 / 222)) * (32 / 31 * (62 / 61 * (488 / 486))) * (128 / 127 * (7366 / 7364)) * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) ≤
           ((8 / 5) * (8 / 7 * (14 / 13 * (104 / 103 * (824 / 823 * (47734 / 47732))))) * 1 * 1 * (8192 / 8191 * (16382 / 16380))) * (32768 / 32767) := by norm_num
