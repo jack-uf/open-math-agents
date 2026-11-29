@@ -1669,19 +1669,17 @@ private theorem pair_7_37 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 37 �
   have hcx : 7 * 37 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 518 ∣ p + 1 := by
     have h1 : 2 * (7 * 37) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (518 : ℕ) = 2 * (7 * 37) by norm_num) ▸ h1
+    rwa [show 2 * (7 * 37) = 518 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 7 := by omega
-  have hp_eq : p = 518 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨518, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨1036, by rw [hj]; norm_num⟩
+  · rcases hp.eq_one_or_self_of_dvd 11 ⟨47, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨345, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨518, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 19 ⟨109, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨863, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨1036, by omega⟩
 
 private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 1777) : 3583 ≤ p := by
@@ -1698,15 +1696,13 @@ private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127
   have hcx : 7 * 127 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1778 ∣ p + 1 := by
     have h1 : 2 * (7 * 127) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (1778 : ℕ) = 2 * (7 * 127) by norm_num) ▸ h1
+    rwa [show 2 * (7 * 127) = 1778 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 3 := by omega
-  have hp_eq : p = 1778 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hne0; norm_num at hne0
-  · rw [hp_eq] at hp; norm_num at hp
+  · exact hne0 (by omega)
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨1185, by omega⟩ with h | h <;> omega
 
 private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hsqc : ¬ 7 * 7 ∣ p + 1) (hne0 : p ≠ 1063) : 2127 ≤ p := by
@@ -1723,20 +1719,18 @@ private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 �
   have hcx : 7 * 19 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 266 ∣ p + 1 := by
     have h1 : 2 * (7 * 19) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (266 : ℕ) = 2 * (7 * 19) by norm_num) ▸ h1
+    rwa [show 2 * (7 * 19) = 266 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 8 := by omega
-  have hp_eq : p = 266 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨266, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hne0; norm_num at hne0
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨532, by rw [hj]; norm_num⟩
-  · exact hsqc ⟨38, by rw [hj]; norm_num⟩
+  · rcases hp.eq_one_or_self_of_dvd 5 ⟨53, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨177, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨266, by omega⟩
+  · exact hne0 (by omega)
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨443, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨532, by omega⟩
+  · exact hsqc ⟨38, by omega⟩
 
 private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 433) : 2127 ≤ p := by
@@ -1753,17 +1747,15 @@ private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 �
   have hcx : 7 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 434 ∣ p + 1 := by
     have h1 : 2 * (7 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (434 : ℕ) = 2 * (7 * 31) by norm_num) ▸ h1
+    rwa [show 2 * (7 * 31) = 434 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 5 := by omega
-  have hp_eq : p = 434 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hne0; norm_num at hne0
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨434, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
+  · exact hne0 (by omega)
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨289, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨434, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 5 ⟨347, by omega⟩ with h | h <;> omega
 
 private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 5775 ≤ p := by
@@ -1780,17 +1772,15 @@ private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx
   have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1178 ∣ p + 1 := by
     have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (1178 : ℕ) = 2 * (19 * 31) by norm_num) ▸ h1
+    rwa [show 2 * (19 * 31) = 1178 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 5 := by omega
-  have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨1178, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
+  · rcases hp.eq_one_or_self_of_dvd 11 ⟨107, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨785, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨1178, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 7 ⟨673, by omega⟩ with h | h <;> omega
 
 set_option maxHeartbeats 800000 in
 private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
@@ -1808,28 +1798,26 @@ private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (h
   have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1178 ∣ p + 1 := by
     have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (1178 : ℕ) = 2 * (19 * 31) by norm_num) ▸ h1
+    rwa [show 2 * (19 * 31) = 1178 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 16 := by omega
-  have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨1178, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno5 ⟨1178, by rw [hj]; norm_num⟩
-  · exact hno3 ⟨2356, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨3534, by rw [hj]; norm_num⟩
-  · exact hno5 ⟨2356, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨4712, by rw [hj]; norm_num⟩
-  · exact hno13 ⟨1178, by rw [hj]; norm_num⟩
-  · rw [hp_eq] at hp; norm_num at hp
-  · exact hno3 ⟨5890, by rw [hj]; norm_num⟩
+  · rcases hp.eq_one_or_self_of_dvd 11 ⟨107, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨785, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨1178, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 7 ⟨673, by omega⟩ with h | h <;> omega
+  · exact hno5 ⟨1178, by omega⟩
+  · exact hno3 ⟨2356, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 5 ⟨1649, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨3141, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨3534, by omega⟩
+  · exact hno5 ⟨2356, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨4319, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨4712, by omega⟩
+  · exact hno13 ⟨1178, by omega⟩
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨5497, by omega⟩ with h | h <;> omega
+  · exact hno3 ⟨5890, by omega⟩
 
 private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 223 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 18125 ≤ p := by
@@ -1846,15 +1834,13 @@ private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (
   have hcx : 19 * 223 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 8474 ∣ p + 1 := by
     have h1 : 2 * (19 * 223) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    exact (show (8474 : ℕ) = 2 * (19 * 223) by norm_num) ▸ h1
+    rwa [show 2 * (19 * 223) = 8474 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
-  have hj0 : 1 ≤ j := by
-    by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
+  have hj0 : 1 ≤ j := by omega
   have hj_ub : j < 3 := by omega
-  have hp_eq : p = 8474 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  · rw [hp_eq] at hp; norm_num at hp
-  · rw [hp_eq] at hp; norm_num at hp
+  · rcases hp.eq_one_or_self_of_dvd 37 ⟨229, by omega⟩ with h | h <;> omega
+  · rcases hp.eq_one_or_self_of_dvd 3 ⟨5649, by omega⟩ with h | h <;> omega
 
 set_option maxHeartbeats 800000 in
 private theorem R7_no13 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
