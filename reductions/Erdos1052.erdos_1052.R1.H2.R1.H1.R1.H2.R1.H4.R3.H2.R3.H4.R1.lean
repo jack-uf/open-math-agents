@@ -1666,9 +1666,12 @@ private theorem pair_7_37 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 37 �
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 7 * 37 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 7 * 37 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 7) (by norm_num : Nat.Prime 37)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 518 ∣ p + 1 := by
-    have h1 : 2 * (7 * 37) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (7 * 37) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 7)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 37)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (7 * 37) = 518 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1693,9 +1696,12 @@ private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 7 * 127 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 7 * 127 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 7) (by norm_num : Nat.Prime 127)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 1778 ∣ p + 1 := by
-    have h1 : 2 * (7 * 127) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (7 * 127) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 7)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 127)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (7 * 127) = 1778 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1716,9 +1722,12 @@ private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 �
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 7 * 19 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 7 * 19 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 7) (by norm_num : Nat.Prime 19)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 266 ∣ p + 1 := by
-    have h1 : 2 * (7 * 19) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (7 * 19) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 7)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 19)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (7 * 19) = 266 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1744,9 +1753,12 @@ private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 �
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 7 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 7 * 31 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 7) (by norm_num : Nat.Prime 31)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 434 ∣ p + 1 := by
-    have h1 : 2 * (7 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (7 * 31) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 7)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 31)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (7 * 31) = 434 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1769,9 +1781,12 @@ private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 19 * 31 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 19) (by norm_num : Nat.Prime 31)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 1178 ∣ p + 1 := by
-    have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (19 * 31) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 19)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 31)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (19 * 31) = 1178 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1795,9 +1810,12 @@ private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (h
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 19 * 31 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 19) (by norm_num : Nat.Prime 31)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 1178 ∣ p + 1 := by
-    have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (19 * 31) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 19)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 31)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (19 * 31) = 1178 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -1831,9 +1849,12 @@ private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hcx : 19 * 223 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
+  have hcx : 19 * 223 ∣ p + 1 :=
+    ((Nat.coprime_primes (by norm_num : Nat.Prime 19) (by norm_num : Nat.Prime 223)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hc hx
   have hstep : 8474 ∣ p + 1 := by
-    have h1 : 2 * (19 * 223) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
+    have h1 : 2 * (19 * 223) ∣ p + 1 :=
+      (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 19)).mpr (by decide))
+        ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 223)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2 hcx
     rwa [show 2 * (19 * 223) = 8474 by norm_num] at h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by omega
@@ -5378,8 +5399,8 @@ private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
             · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h])
-          have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
-          have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
+          have h6913 : 31 * 223 ∣ q + 1 := ((Nat.coprime_primes (by norm_num : Nat.Prime 31) (by norm_num : Nat.Prime 223)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hd h223q
+          have h13826 : 2 * (31 * 223) ∣ q + 1 := (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 31)).mpr (by decide)) ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 223)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2q h6913
           have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
           exact Nat.le_of_succ_le_succ ((by norm_num : 3967 + 1 ≤ 2 * (31 * 223)).trans hle)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
@@ -5538,8 +5559,8 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
             · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h])
-          have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
-          have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
+          have h6913 : 31 * 223 ∣ q + 1 := ((Nat.coprime_primes (by norm_num : Nat.Prime 31) (by norm_num : Nat.Prime 223)).mpr (by decide)).mul_dvd_of_dvd_of_dvd hd h223q
+          have h13826 : 2 * (31 * 223) ∣ q + 1 := (Nat.Coprime.mul_right ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 31)).mpr (by decide)) ((Nat.coprime_primes Nat.prime_two (by norm_num : Nat.Prime 223)).mpr (by decide))).mul_dvd_of_dvd_of_dvd h2q h6913
           have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
           exact Nat.le_of_succ_le_succ ((by norm_num : 3967 + 1 ≤ 2 * (31 * 223)).trans hle)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
