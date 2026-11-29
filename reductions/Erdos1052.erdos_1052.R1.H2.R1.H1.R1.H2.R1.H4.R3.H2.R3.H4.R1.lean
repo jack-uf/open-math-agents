@@ -33,26 +33,6 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts kernel_balance_one master_
   fiber_bound two_pow_of_no_odd_prime two_pow_mul_pow_of_odd_primes_eq one_add_le_B B_anti B_nonneg)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (simple_of_unique_repeated)
 
-/-- Core near-solution branch with `7, 19, 31, 223, 607 ∣ n`. -/
-def H1 : Prop :=
-  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
-    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 257) →
-    5 ∣ n → 4 ∣ n.factorization 257 → (¬ 3 ∣ 1 + 257 ^ n.factorization 257) →
-    (¬ 5 ∣ 1 + 257 ^ n.factorization 257) →
-    padicValNat 2 n % 16 = 8 →
-    7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
-    padicValNat 2 n ≤ A
-
-/-- Core near-solution branch with `7, 19, 31, 223, 991 ∣ n` and `¬ 607 ∣ n`. -/
-def H2 : Prop :=
-  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
-    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 257) →
-    5 ∣ n → 4 ∣ n.factorization 257 → (¬ 3 ∣ 1 + 257 ^ n.factorization 257) →
-    (¬ 5 ∣ 1 + 257 ^ n.factorization 257) →
-    padicValNat 2 n % 16 = 8 →
-    7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 991 ∣ n → (¬ 607 ∣ n) →
-    padicValNat 2 n ≤ A
-
 private theorem balance_q {m e : ℕ} {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (E : (2 ^ m + 1) * (1 + 257 ^ e) * ∏ p ∈ P, (p + 1) = 2 ^ (m + 1) * 257 ^ e * ∏ p ∈ P, p) :
     (1 + 1 / (2 : ℚ) ^ m) * (((1 + 257 ^ e : ℕ) : ℚ) / ((257 ^ e : ℕ) : ℚ)) *
@@ -387,7 +367,11 @@ private theorem master_257 {m e : ℕ} {P : Finset ℕ}
         (β 4111 * (β 16447 * ((16974593 / 16974590 : ℚ) * ((264196 / 264194) * (131584 / 131582))))) := by
     rw [← Finset.prod_filter_mul_prod_filter_not L (fun x => 257 ∣ x + 1) β, mul_comm]
     refine mul_le_mul hM hZ (Finset.prod_nonneg fun x hx => (hpos x (Finset.mem_filter.mp hx).1).le) ?_
-    have := h1.1; have := h1.2.1; have := h1.2.2.1; have := h1.2.2.2.1; have := h1.2.2.2.2.1
+    have h3 : (0 : ℚ) ≤ β 3 := by linarith [h1.1]
+    have h7 : (0 : ℚ) ≤ β 7 := by linarith [h1.2.1]
+    have h31 : (0 : ℚ) ≤ β 31 := by linarith [h1.2.2.1]
+    have h127 : (0 : ℚ) ≤ β 127 := by linarith [h1.2.2.2.1]
+    have h8191 : (0 : ℚ) ≤ β 8191 := by linarith [h1.2.2.2.2.1]
     positivity
   have h2m : 1 + 1 / (2 : ℚ) ^ m ≤ 16777217 / 16777216 := by
     have hp24 : (1 : ℚ) / 2 ^ m ≤ 1 / 2 ^ 24 :=
@@ -1685,14 +1669,14 @@ private theorem pair_7_37 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 37 �
   have hcx : 7 * 37 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 518 ∣ p + 1 := by
     have h1 : 2 * (7 * 37) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (518 : ℕ) = 2 * (7 * 37) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 7 := by omega
   have hp_eq : p = 518 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
 
 private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 1777) : 3583 ≤ p := by
@@ -1709,14 +1693,14 @@ private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127
   have hcx : 7 * 127 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1778 ∣ p + 1 := by
     have h1 : 2 * (7 * 127) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (1778 : ℕ) = 2 * (7 * 127) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 3 := by omega
   have hp_eq : p = 1778 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
 
 private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hsqc : ¬ 7 * 7 ∣ p + 1) (hne0 : p ≠ 1063) : 2127 ≤ p := by
@@ -1733,14 +1717,14 @@ private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 �
   have hcx : 7 * 19 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 266 ∣ p + 1 := by
     have h1 : 2 * (7 * 19) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (266 : ℕ) = 2 * (7 * 19) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 8 := by omega
   have hp_eq : p = 266 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done) | (exfalso; apply hsqc; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done) | (exfalso; apply hsqc; rw [hj]; norm_num; done)
 
 private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 433) : 2127 ≤ p := by
@@ -1757,14 +1741,14 @@ private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 �
   have hcx : 7 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 434 ∣ p + 1 := by
     have h1 : 2 * (7 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (434 : ℕ) = 2 * (7 * 31) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 5 := by omega
   have hp_eq : p = 434 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hne0; norm_num at hne0; done) | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
 
 private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 5775 ≤ p := by
@@ -1781,15 +1765,16 @@ private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx
   have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1178 ∣ p + 1 := by
     have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (1178 : ℕ) = 2 * (19 * 31) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 5 := by omega
   have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hno5 : ¬ 5 ∣ p + 1) (hno13 : ¬ 13 ∣ p + 1) : 18125 ≤ p := by
   by_contra hlt
@@ -1805,14 +1790,14 @@ private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (h
   have hcx : 19 * 31 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 1178 ∣ p + 1 := by
     have h1 : 2 * (19 * 31) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (1178 : ℕ) = 2 * (19 * 31) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 16 := by omega
   have hp_eq : p = 1178 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done) | (exfalso; apply hno5; rw [← hj]; norm_num; done) | (exfalso; apply hno13; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done) | (exfalso; apply hno5; rw [hj]; norm_num; done) | (exfalso; apply hno13; rw [hj]; norm_num; done)
 
 private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 223 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 18125 ≤ p := by
@@ -1829,15 +1814,16 @@ private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (
   have hcx : 19 * 223 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hc hx
   have hstep : 8474 ∣ p + 1 := by
     have h1 : 2 * (19 * 223) ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hcx
-    simpa only [mul_assoc] using h1
+    exact (show (8474 : ℕ) = 2 * (19 * 223) by norm_num) ▸ h1
   obtain ⟨j, hj⟩ := hstep
   have hj0 : 1 ≤ j := by
     by_contra hcon; have : j = 0 := by omega; rw [this, mul_zero] at hj; omega
   have hj_ub : j < 3 := by omega
   have hp_eq : p = 8474 * j - 1 := by rw [← hj, Nat.add_sub_cancel]
   interval_cases j
-  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [← hj]; norm_num; done)
+  all_goals first | (rw [hp_eq] at hp; norm_num at hp; done) | (exfalso; apply hno3; rw [hj]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem R7_no13 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
     (h3 : ¬ 3 ∣ p + 1) (h5 : ¬ 5 ∣ p + 1) (h13 : ¬ 13 ∣ p + 1) (h49 : ¬ 7 * 7 ∣ p + 1)
     (hne : p ≠ 13) : 223 ≤ p := by
@@ -1854,6 +1840,7 @@ private theorem R7_no13 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
     | (exfalso; apply h13; rw [hk]; norm_num; done)
     | (exfalso; apply h49; rw [hk]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem R7_no13_223 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
     (h3 : ¬ 3 ∣ p + 1) (h5 : ¬ 5 ∣ p + 1) (h11 : ¬ 11 ∣ p + 1) (h13 : ¬ 13 ∣ p + 1)
     (h49 : ¬ 7 * 7 ∣ p + 1) (hne1 : p ≠ 13) (hne2 : p ≠ 223) : 433 ≤ p := by
@@ -1871,6 +1858,7 @@ private theorem R7_no13_223 {p : ℕ} (hp : p.Prime) (hd : 7 ∣ p + 1)
     | (exfalso; apply h13; rw [hk]; norm_num; done)
     | (exfalso; apply h49; rw [hk]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem R13_no103 {p : ℕ} (hp : p.Prime) (hd : 13 ∣ p + 1)
     (h3 : ¬ 3 ∣ p + 1) (h5 : ¬ 5 ∣ p + 1) (h7 : ¬ 7 ∣ p + 1) (h11 : ¬ 11 ∣ p + 1)
     (h17 : ¬ 17 ∣ p + 1) (h43 : ¬ 43 ∣ p + 1) (hsq : ¬ 13 * 13 ∣ p + 1)
@@ -1885,7 +1873,8 @@ private theorem R13_no103 {p : ℕ} (hp : p.Prime) (hd : 13 ∣ p + 1)
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have h26 : 26 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hd
+  have h26 : 26 ∣ p + 1 :=
+    (show (26 : ℕ) = 2 * 13 by norm_num) ▸ Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hd
   obtain ⟨k, hk⟩ := h26
   have hk_ub : k < 64 := by omega
   have hp_eq : p = 26 * k - 1 := by omega
@@ -1917,6 +1906,7 @@ private theorem R19_no37 {p : ℕ} (hp : p.Prime) (hd : 19 ∣ p + 1)
     | (exfalso; apply h13; rw [hk]; norm_num; done)
     | (exfalso; apply h31; rw [hk]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem R31_no61 {p : ℕ} (hp : p.Prime) (hd : 31 ∣ p + 1)
     (h3 : ¬ 3 ∣ p + 1) (h5 : ¬ 5 ∣ p + 1) (h7 : ¬ 7 ∣ p + 1) (h13 : ¬ 13 ∣ p + 1)
     (hne : p ≠ 61) : 991 ≤ p := by
@@ -1933,6 +1923,7 @@ private theorem R31_no61 {p : ℕ} (hp : p.Prime) (hd : 31 ∣ p + 1)
     | (exfalso; apply h7; rw [hk]; norm_num; done)
     | (exfalso; apply h13; rw [hk]; norm_num; done)
 
+set_option maxHeartbeats 800000 in
 private theorem R5_classify {p : ℕ} (hp : p.Prime) (hd : 5 ∣ p + 1)
     (h3 : ¬ 3 ∣ p + 1) (h25 : ¬ 5 * 5 ∣ p + 1)
     (h11 : ¬ 11 ∣ p + 1) (h19 : ¬ 19 ∣ p + 1) (h23 : ¬ 23 ∣ p + 1) (h41 : ¬ 41 ∣ p + 1) :
@@ -1949,7 +1940,8 @@ private theorem R5_classify {p : ℕ} (hp : p.Prime) (hd : 5 ∣ p + 1)
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have h10 : 10 ∣ p + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hd
+  have h10 : 10 ∣ p + 1 :=
+    (show (10 : ℕ) = 2 * 5 by norm_num) ▸ Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2 hd
   obtain ⟨k, hk⟩ := h10
   have hk_ub : k < 62 := by omega
   have hp_eq : p = 10 * k - 1 := by omega
@@ -2021,7 +2013,7 @@ private theorem leaf_1a {m e : ℕ} {P : Finset ℕ}
       have hge : 223 ≤ q := by
         by_cases h5q : 5 ∣ q + 1
         · have := h5ge q hq h5q; omega
-        · exact R7_no13 (hP q hq).1 hd (fun h => by have := T3 q hq h; omega) h5q
+        · exact R7_no13 (hP q hq).1 hd (fun h => by rw [T3 q hq h] at hd; norm_num at hd) h5q
             (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
             (F6 7 (by norm_num) (by decide) (by simp) q hq) (fun h => h13 (h ▸ hq))
       rw [b7]; exact step_ge (t := 223) (by norm_num) hge (hB q hq).2 (by norm_num)
@@ -2115,7 +2107,7 @@ private theorem leaf_1b {m e : ℕ} {P : Finset ℕ}
     by_cases e13 : c = 13
     · subst e13
       have hge : 1663 ≤ q := R13_no103 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 11 (by norm_num) (by decide) (by simp) h; omega)
@@ -2502,7 +2494,7 @@ private theorem leaf_3a_i {m e : ℕ} {P : Finset ℕ}
     by_cases e13 : c = 13
     · subst e13
       have hge : 1663 ≤ q := R13_no103 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 11 (by norm_num) (by decide) (by simp) h; omega)
@@ -3312,7 +3304,7 @@ private theorem leaf_3b_A {m e : ℕ} {P : Finset ℕ}
     by_cases e7 : c = 7
     · subst e7
       have hge : 223 ≤ q := R7_no13 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h5q => by have h79q := F3 5 (by norm_num) (by decide) (by simp) q hq 79 h79 h5q (by norm_num); rw [h79q] at hd; norm_num at hd)
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
         (F6 7 (by norm_num) (by decide) (by simp) q hq)
@@ -3324,7 +3316,7 @@ private theorem leaf_3b_A {m e : ℕ} {P : Finset ℕ}
       · obtain rfl : q = 61 := F3 31 (by norm_num) (by decide) (by simp) q hq 61 h61 hd (by norm_num)
         rw [b31, b61]; norm_num
       · have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-          (fun h => by have := T3 q hq h; omega)
+          (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
           (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -3429,7 +3421,7 @@ private theorem leaf_3b_B {m e : ℕ} {P : Finset ℕ}
     by_cases e7 : c = 7
     · subst e7
       have hge : 223 ≤ q := R7_no13 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h5q => by have h79q := F3 5 (by norm_num) (by decide) (by simp) q hq 79 h79 h5q (by norm_num); rw [h79q] at hd; norm_num at hd)
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
         (F6 7 (by norm_num) (by decide) (by simp) q hq)
@@ -3441,7 +3433,7 @@ private theorem leaf_3b_B {m e : ℕ} {P : Finset ℕ}
       · obtain rfl : q = 61 := F3 31 (by norm_num) (by decide) (by simp) q hq 61 h61 hd (by norm_num)
         rw [b31, b61]; norm_num
       · have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-          (fun h => by have := T3 q hq h; omega)
+          (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
           (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -3555,7 +3547,7 @@ private theorem leaf_3b_C {m e : ℕ} {P : Finset ℕ}
     by_cases e7 : c = 7
     · subst e7
       have hge : 433 ≤ q := R7_no13_223 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h5q => by have h79q := F3 5 (by norm_num) (by decide) (by simp) q hq 79 h79 h5q (by norm_num); rw [h79q] at hd; norm_num at hd)
         (fun h => h11 (F1 11 (by norm_num) (by decide) (by simp) q hq h))
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
@@ -3568,7 +3560,7 @@ private theorem leaf_3b_C {m e : ℕ} {P : Finset ℕ}
       · obtain rfl : q = 61 := F3 31 (by norm_num) (by decide) (by simp) q hq 61 h61 hd (by norm_num)
         rw [b31, b61]; norm_num
       · have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-          (fun h => by have := T3 q hq h; omega)
+          (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
           (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -3696,7 +3688,7 @@ private theorem leaf_3b_D {m e : ℕ} {P : Finset ℕ}
       · obtain rfl : q = 61 := F3 31 (by norm_num) (by decide) (by simp) q hq 61 h61 hd (by norm_num)
         rw [b31, b61]; norm_num
       · have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-          (fun h => by have := T3 q hq h; omega)
+          (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
           (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -3827,7 +3819,7 @@ private theorem leaf_3b_E {m e : ℕ} {P : Finset ℕ}
       · obtain rfl : q = 61 := F3 31 (by norm_num) (by decide) (by simp) q hq 61 h61 hd (by norm_num)
         rw [b31, b61]; norm_num
       · have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-          (fun h => by have := T3 q hq h; omega)
+          (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
           (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
           (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -3999,7 +3991,7 @@ private theorem leaf_4b_i {m e : ℕ} {P : Finset ℕ}
     by_cases e19 : c = 19
     · subst e19
       have hge : 151 ≤ q := R19_no37 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
         (fun h => h31 (F1 31 (by norm_num) (by decide) (by simp) q hq h))
@@ -4008,7 +4000,7 @@ private theorem leaf_4b_i {m e : ℕ} {P : Finset ℕ}
     by_cases e7 : c = 7
     · subst e7
       have hge : 223 ≤ q := R7_no13 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h5q => by have h19q := F3 5 (by norm_num) (by decide) (by simp) q hq 19 h19 h5q (by norm_num); rw [h19q] at hd; norm_num at hd)
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
         (F6 7 (by norm_num) (by decide) (by simp) q hq)
@@ -4121,7 +4113,7 @@ private theorem leaf_4b_ii {m e : ℕ} {P : Finset ℕ}
     by_cases e7 : c = 7
     · subst e7
       have hge : 223 ≤ q := R7_no13 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h5q => by have h19q := F3 5 (by norm_num) (by decide) (by simp) q hq 19 h19 h5q (by norm_num); rw [h19q] at hd; norm_num at hd)
         (fun h => h13 (F1 13 (by norm_num) (by decide) (by simp) q hq h))
         (F6 7 (by norm_num) (by decide) (by simp) q hq)
@@ -4239,9 +4231,9 @@ private theorem leaf_4b_iii_A {m e : ℕ} {P : Finset ℕ}
     · subst e7
       have hge : 3583 ≤ q := by
         by_cases h37q : 37 ∣ q + 1
-        · exact pair_7_37 (hP q hq).1 hd h37q (fun h => by have := T3 q hq h; omega)
+        · exact pair_7_37 (hP q hq).1 hd h37q (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         by_cases h127q : 127 ∣ q + 1
-        · exact pair_7_127 (hP q hq).1 hd h127q (fun h => by have := T3 q hq h; omega) (fun h => h1777 (h ▸ hq))
+        · exact pair_7_127 (hP q hq).1 hd h127q (fun h => by rw [T3 q hq h] at hd; norm_num at hd) (fun h => h1777 (h ▸ hq))
         exact R7_ge263 (hP q hq).1 hd (F6 7 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne7 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -4461,7 +4453,7 @@ private theorem leaf_4c_i_A1 {m e : ℕ} {P : Finset ℕ}
     · subst e19
       have hge : 5775 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
-        · exact pair_19_31_5775 (hP q hq).1 hd h31q (fun h => by have := T3 q hq h; omega)
+        · exact pair_19_31_5775 (hP q hq).1 hd h31q (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         exact R19_ge152 (hP q hq).1 hd (F6 19 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne19 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -4481,9 +4473,9 @@ private theorem leaf_4c_i_A1 {m e : ℕ} {P : Finset ℕ}
     · subst e7
       have hge : 2127 ≤ q := by
         by_cases h19q : 19 ∣ q + 1
-        · exact pair_7_19 (hP q hq).1 hd h19q (fun h => by have := T3 q hq h; omega) (F6 7 (by norm_num) (by decide) (by simp) q hq) (fun h => h1063 (h ▸ hq))
+        · exact pair_7_19 (hP q hq).1 hd h19q (fun h => by rw [T3 q hq h] at hd; norm_num at hd) (F6 7 (by norm_num) (by decide) (by simp) q hq) (fun h => h1063 (h ▸ hq))
         by_cases h31q : 31 ∣ q + 1
-        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by have := T3 q hq h; omega) (fun h => h433 (h ▸ hq))
+        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by rw [T3 q hq h] at hd; norm_num at hd) (fun h => h433 (h ▸ hq))
         exact R7_ge152 (hP q hq).1 hd (F6 7 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne7 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -4502,7 +4494,7 @@ private theorem leaf_4c_i_A1 {m e : ℕ} {P : Finset ℕ}
     by_cases e31 : c = 31
     · subst e31
       have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -4603,7 +4595,7 @@ private theorem leaf_4c_i_A2 {m e : ℕ} {P : Finset ℕ}
     by_cases e31 : c = 31
     · subst e31
       have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -4711,7 +4703,7 @@ private theorem leaf_4c_i_B {m e : ℕ} {P : Finset ℕ}
     · subst e7
       have hge : 2127 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
-        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by have := T3 q hq h; omega) (fun h => h433 (h ▸ hq))
+        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by rw [T3 q hq h] at hd; norm_num at hd) (fun h => h433 (h ▸ hq))
         exact R7_ge152 (hP q hq).1 hd (F6 7 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne7 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -4731,7 +4723,7 @@ private theorem leaf_4c_i_B {m e : ℕ} {P : Finset ℕ}
     by_cases e31 : c = 31
     · subst e31
       have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -4847,7 +4839,7 @@ private theorem leaf_4c_i_C {m e : ℕ} {P : Finset ℕ}
     · subst e7
       have hge : 2127 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
-        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by have := T3 q hq h; omega) (fun h => h433 (h ▸ hq))
+        · exact pair_7_31 (hP q hq).1 hd h31q (fun h => by rw [T3 q hq h] at hd; norm_num at hd) (fun h => h433 (h ▸ hq))
         exact R7_ge152 (hP q hq).1 hd (F6 7 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne7 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -4867,7 +4859,7 @@ private theorem leaf_4c_i_C {m e : ℕ} {P : Finset ℕ}
     by_cases e31 : c = 31
     · subst e31
       have hge : 991 ≤ q := R31_no61 (hP q hq).1 hd
-        (fun h => by have := T3 q hq h; omega)
+        (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 7 (by norm_num) (by decide) (by simp) h; omega)
         (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
@@ -4965,7 +4957,7 @@ private theorem leaf_4c_ii_A {m e : ℕ} {P : Finset ℕ}
     · subst e19
       have hge : 5775 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
-        · exact pair_19_31_5775 (hP q hq).1 hd h31q (fun h => by have := T3 q hq h; omega)
+        · exact pair_19_31_5775 (hP q hq).1 hd h31q (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         exact R19_ge152 (hP q hq).1 hd (F6 19 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne19 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5320,11 +5312,11 @@ private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
       have hge : 18125 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
         · exact pair_19_31_18125 (hP q hq).1 hd h31q
-            (fun h => by have := T3 q hq h; omega)
+            (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
             (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
             (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
         by_cases h223q : 223 ∣ q + 1
-        · exact pair_19_223_18125 (hP q hq).1 hd h223q (fun h => by have := T3 q hq h; omega)
+        · exact pair_19_223_18125 (hP q hq).1 hd h223q (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         exact R19_ge477 (hP q hq).1 hd (F6 19 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne19 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5355,7 +5347,9 @@ private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
         by_cases h223q : 223 ∣ q + 1
         · have h2q : 2 ∣ q + 1 := by
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
-            rcases hqp.eq_two_or_odd with h | h; · exact absurd h hq2; · omega
+            rcases hqp.eq_two_or_odd with h | h
+            · exact absurd h hq2
+            · omega
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
           have := Nat.le_of_dvd (Nat.succ_pos q) h13826; omega
@@ -5473,11 +5467,11 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
       have hge : 18125 ≤ q := by
         by_cases h31q : 31 ∣ q + 1
         · exact pair_19_31_18125 (hP q hq).1 hd h31q
-            (fun h => by have := T3 q hq h; omega)
+            (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
             (fun h => by have := hmin 5 (by norm_num) (by decide) (by simp) h; omega)
             (fun h => by have := hmin 13 (by norm_num) (by decide) (by simp) h; omega)
         by_cases h223q : 223 ∣ q + 1
-        · exact pair_19_223_18125 (hP q hq).1 hd h223q (fun h => by have := T3 q hq h; omega)
+        · exact pair_19_223_18125 (hP q hq).1 hd h223q (fun h => by rw [T3 q hq h] at hd; norm_num at hd)
         exact R19_ge477 (hP q hq).1 hd (F6 19 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne19 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5512,7 +5506,9 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
         by_cases h223q : 223 ∣ q + 1
         · have h2q : 2 ∣ q + 1 := by
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
-            rcases hqp.eq_two_or_odd with h | h; · exact absurd h hq2; · omega
+            rcases hqp.eq_two_or_odd with h | h
+            · exact absurd h hq2
+            · omega
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
           have := Nat.le_of_dvd (Nat.succ_pos q) h13826; omega
@@ -5689,6 +5685,26 @@ private theorem dispatch_19 {m e : ℕ} {P : Finset ℕ}
         · exact leaf_4b_ii hP E hm he h3P h5P T3 h7 h19 h37 h13 h31 h127
       · exact leaf_4b_i hP E hm he h3P h5P T3 h19 h13 h31 h37
   · exact False.elim (leaf_4a hP E hm he h3P h5P T3 h19 h7)
+
+/-- Core near-solution branch with `7, 19, 31, 223, 607 ∣ n`. -/
+def H1 : Prop :=
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
+    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 257) →
+    5 ∣ n → 4 ∣ n.factorization 257 → (¬ 3 ∣ 1 + 257 ^ n.factorization 257) →
+    (¬ 5 ∣ 1 + 257 ^ n.factorization 257) →
+    padicValNat 2 n % 16 = 8 →
+    7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
+    padicValNat 2 n ≤ A
+
+/-- Core near-solution branch with `7, 19, 31, 223, 991 ∣ n` and `¬ 607 ∣ n`. -/
+def H2 : Prop :=
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
+    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 257) →
+    5 ∣ n → 4 ∣ n.factorization 257 → (¬ 3 ∣ 1 + 257 ^ n.factorization 257) →
+    (¬ 5 ∣ 1 + 257 ^ n.factorization 257) →
+    padicValNat 2 n % 16 = 8 →
+    7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 991 ∣ n → (¬ 607 ∣ n) →
+    padicValNat 2 n ≤ A
 
 theorem main : H1 → H2 →
     OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R3_H2_R3.H4 := by
