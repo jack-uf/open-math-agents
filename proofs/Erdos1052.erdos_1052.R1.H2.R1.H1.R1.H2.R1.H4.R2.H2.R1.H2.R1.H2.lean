@@ -298,7 +298,7 @@ private theorem R8863_139 {p : ℕ} (hp : p.Prime) (hd : 8863 ∣ p + 1)
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p : p + 1 ≠ 0) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
@@ -331,7 +331,7 @@ private theorem R8191_no16381 {p : ℕ} (hp : p.Prime) (hd : 8191 ∣ p + 1)
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p : p + 1 ≠ 0) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
@@ -364,7 +364,7 @@ private theorem R16381_139 {p : ℕ} (hp : p.Prime) (hd : 16381 ∣ p + 1)
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p : p + 1 ≠ 0) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
