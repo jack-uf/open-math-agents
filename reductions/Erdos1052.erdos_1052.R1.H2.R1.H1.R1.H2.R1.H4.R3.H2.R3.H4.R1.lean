@@ -1678,10 +1678,10 @@ private theorem pair_7_37 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 37 �
   interval_cases j
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨518, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨1036, by rw [hj]; norm_num⟩
 
 private theorem pair_7_127 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 127 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 1777) : 3583 ≤ p := by
@@ -1732,11 +1732,11 @@ private theorem pair_7_19 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 19 �
   interval_cases j
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨266, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hne0; norm_num at hne0
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
-  · exact absurd (by rw [hj]; norm_num : 7 * 7 ∣ p + 1) hsqc
+  · exact hno3 ⟨532, by rw [hj]; norm_num⟩
+  · exact hsqc ⟨38, by rw [hj]; norm_num⟩
 
 private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) (hne0 : p ≠ 433) : 2127 ≤ p := by
@@ -1762,7 +1762,7 @@ private theorem pair_7_31 {p : ℕ} (hp : p.Prime) (hc : 7 ∣ p + 1) (hx : 31 �
   interval_cases j
   · rw [hp_eq] at hne0; norm_num at hne0
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨434, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
 
 private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 31 ∣ p + 1)
@@ -1789,7 +1789,7 @@ private theorem pair_19_31_5775 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx
   interval_cases j
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨1178, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
 
 set_option maxHeartbeats 800000 in
@@ -1817,19 +1817,19 @@ private theorem pair_19_31_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (h
   interval_cases j
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨1178, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 5 ∣ p + 1) hno5
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno5 ⟨1178, by rw [hj]; norm_num⟩
+  · exact hno3 ⟨2356, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
-  · exact absurd (by rw [hj]; norm_num : 5 ∣ p + 1) hno5
+  · exact hno3 ⟨3534, by rw [hj]; norm_num⟩
+  · exact hno5 ⟨2356, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
-  · exact absurd (by rw [hj]; norm_num : 13 ∣ p + 1) hno13
+  · exact hno3 ⟨4712, by rw [hj]; norm_num⟩
+  · exact hno13 ⟨1178, by rw [hj]; norm_num⟩
   · rw [hp_eq] at hp; norm_num at hp
-  · exact absurd (by rw [hj]; norm_num : 3 ∣ p + 1) hno3
+  · exact hno3 ⟨5890, by rw [hj]; norm_num⟩
 
 private theorem pair_19_223_18125 {p : ℕ} (hp : p.Prime) (hc : 19 ∣ p + 1) (hx : 223 ∣ p + 1)
     (hno3 : ¬ 3 ∣ p + 1) : 18125 ≤ p := by
@@ -5391,11 +5391,11 @@ private theorem leaf_4c_iii_A1 {m e : ℕ} {P : Finset ℕ}
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
-            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h]; norm_num)
+            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h])
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
           have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
-          exact le_trans (by norm_num : 3967 ≤ 2 * (31 * 223) - 1) (by simpa only [Nat.add_sub_cancel] using Nat.sub_le_sub_right hle 1)
+          exact Nat.le_of_succ_le_succ ((by norm_num : 3967 + 1 ≤ 2 * (31 * 223)).trans hle)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne31 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
@@ -5551,11 +5551,11 @@ private theorem leaf_4c_iii_A2 {m e : ℕ} {P : Finset ℕ}
             have hqp := (hP q hq).1; have hq2 := (hP q hq).2
             rcases hqp.eq_two_or_odd with h | h
             · exact absurd h hq2
-            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h]; norm_num)
+            · exact Nat.dvd_of_mod_eq_zero (by rw [Nat.add_mod, h])
           have h6913 : 31 * 223 ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) hd h223q
           have h13826 : 2 * (31 * 223) ∣ q + 1 := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h2q h6913
           have hle := Nat.le_of_dvd (Nat.succ_pos q) h13826
-          exact le_trans (by norm_num : 3967 ≤ 2 * (31 * 223) - 1) (by simpa only [Nat.add_sub_cancel] using Nat.sub_le_sub_right hle 1)
+          exact Nat.le_of_succ_le_succ ((by norm_num : 3967 + 1 ≤ 2 * (31 * 223)).trans hle)
         exact R31_ge477 (hP q hq).1 hd (F6 31 (by norm_num) (by decide) (by simp) q hq)
           (fun c' h1 h2 h257 hne31 hcd => by
             have hcP : c' ∈ P := F1 c' h1 h2 (fun hm' => h257 (Finset.mem_singleton.mp hm')) q hq hcd
