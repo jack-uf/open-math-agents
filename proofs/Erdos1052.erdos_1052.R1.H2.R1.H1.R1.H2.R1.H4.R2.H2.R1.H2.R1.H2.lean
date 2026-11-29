@@ -285,16 +285,20 @@ private theorem R277_no8863 {p : ℕ} (hp : p.Prime) (hd : 277 ∣ p + 1)
   · clear h2 hp2; omega
   · clear h2 hp2; omega
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 private theorem R8863_139 {p : ℕ} (hp : p.Prime) (hd : 8863 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ 139 → c' ∣ p + 1 → 8863 ≤ c') : 2463913 ≤ p := by
   by_contra hlt
-  have hp2 : p ≠ 2 := by rintro rfl; omega
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    have hle := Nat.le_of_dvd (by norm_num) hd
+    norm_num at hle
   have h2 : 2 ∣ p + 1 := by
+    clear hd hmin hlt
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (by omega) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
@@ -314,15 +318,20 @@ private theorem R8863_139 {p : ℕ} (hp : p.Prime) (hd : 8863 ∣ p + 1)
   · clear h2 hp2; omega
   · clear h2 hp2; omega
 
+set_option maxHeartbeats 1600000 in
 private theorem R8191_no16381 {p : ℕ} (hp : p.Prime) (hd : 8191 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ 139 → c' ∣ p + 1 → 8191 ≤ c') (hne : p ≠ 16381) : 262111 ≤ p := by
   by_contra hlt
-  have hp2 : p ≠ 2 := by rintro rfl; omega
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    have hle := Nat.le_of_dvd (by norm_num) hd
+    norm_num at hle
   have h2 : 2 ∣ p + 1 := by
+    clear hd hmin hlt hne
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (by omega) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
@@ -342,16 +351,20 @@ private theorem R8191_no16381 {p : ℕ} (hp : p.Prime) (hd : 8191 ∣ p + 1)
   · clear h2 hp2; omega
   · clear h2 hp2; omega
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 private theorem R16381_139 {p : ℕ} (hp : p.Prime) (hd : 16381 ∣ p + 1)
     (hmin : ∀ c' : ℕ, c'.Prime → c' ≠ 2 → c' ≠ 139 → c' ∣ p + 1 → 16381 ≤ c') : 4553917 ≤ p := by
   by_contra hlt
-  have hp2 : p ≠ 2 := by rintro rfl; omega
+  have hp2 : p ≠ 2 := by
+    rintro rfl
+    have hle := Nat.le_of_dvd (by norm_num) hd
+    norm_num at hle
   have h2 : 2 ∣ p + 1 := by
+    clear hd hmin hlt
     rcases hp.eq_two_or_odd with h | h
     · exact absurd h hp2
     · omega
-  have hc := child_cases_z (by omega) h2 (by norm_num) (by norm_num) hd hmin
+  have hc := child_cases_z (Nat.succ_ne_zero p) h2 (by norm_num) (by norm_num) hd hmin
   clear hd hmin
   rcases hc with ⟨i, hi⟩ | h | h
   · have hi0 : 1 ≤ i := by
@@ -867,7 +880,7 @@ private theorem case3_iii_q0 {m K K' q0 t0 : ℕ} {N P : Finset ℕ} {R : ℚ}
       have he1 : 1 + 1 / (q0 : ℚ) = ((q0 : ℚ) + 1) / q0 := by field_simp
       rw [he1]
     exact absurd (bd c e3 e5 e7 e13 e31 e127 eq0) hne
-  · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num,
+  · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31],
       by rw [b127]; norm_num, by rw [b8191]; norm_num, ?_⟩
     have : (0 : ℚ) ≤ 1 / (q0 : ℚ) := by positivity
     linarith [hq0B.1]
@@ -981,8 +994,8 @@ private theorem case3_ivb_q0 {m K K' q0 t0 : ℕ} {N P : Finset ℕ} {R : ℚ}
       have he1 : 1 + 1 / (q0 : ℚ) = ((q0 : ℚ) + 1) / q0 := by field_simp
       rw [he1]
     exact absurd (bd c e3 e5 e7 e13 e103 e31 e127 eq0) hne
-  · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31]; norm_num,
-      by rw [b127]; norm_num, by rw [b8191]; norm_num, ?_⟩
+  · refine ⟨by rw [b3]; norm_num, by rw [b7]; norm_num, by rw [b31],
+      by rw [b127], by rw [b8191]; norm_num, ?_⟩
     have : (0 : ℚ) ≤ 1 / (q0 : ℚ) := by positivity
     linarith [hq0B.1]
   · rw [b3, b7, b31, b127, b8191, bq0]; exact hfin
